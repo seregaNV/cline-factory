@@ -1,0 +1,6 @@
+node_modules
+.DS_Store
+.idea
+coverage
+ai_docs/*
+package-lock.json
