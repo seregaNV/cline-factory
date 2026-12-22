@@ -1,58 +1,63 @@
 ---
 name: refactoring
-description: Safe, incremental refactoring — extract, rename, simplify, and restructure code without changing behavior.
+description: Безпечний інкрементальний рефакторинг — виділення, перейменування, спрощення та реструктуризація коду без зміни його поведінки.
 ---
 
-# Refactoring Skill
+# Навичка рефакторингу (Refactoring Skill)
 
-When refactoring code, follow this disciplined process:
+Під час рефакторингу коду дотримуйтеся цього дисциплінованого процесу:
 
-## 1. Establish Safety Net
+## 1. Створіть мережу безпеки (Establish Safety Net)
 
-Before changing anything:
-- Confirm existing tests pass. If no tests exist, write characterization tests first.
-- Identify all callers and consumers of the code being refactored.
-- Document the current behavior as your contract — refactoring must not change it.
+Перш ніж щось змінювати:
 
-## 2. Plan the Refactoring
+* Переконайтеся, що наявні тести проходять успішно. Якщо тестів немає, спочатку напишіть характеризуючі тести (characterization tests).
+* Визначте всі місця виклику (callers) та споживачів коду, який підлягає рефакторингу.
+* Задокументуйте поточну поведінку як ваш контракт — рефакторинг не повинен її змінювати.
 
-Choose the smallest transformation that makes progress:
+## 2. Сплануйте рефакторинг
 
-### Common Refactorings
-- **Extract function**: Pull a block into a named function when it has a clear purpose.
-- **Inline function**: Remove a function that adds indirection without clarity.
-- **Rename**: Change names to communicate intent (variables, functions, types, files).
-- **Extract type/interface**: Pull inline types into named declarations.
-- **Simplify conditionals**: Replace nested if/else with early returns, guard clauses, or lookup tables.
-- **Remove dead code**: Delete unreachable code, unused imports, and commented-out blocks.
-- **Reduce parameters**: Group related parameters into an options object.
-- **Split module**: Break a large file into focused modules with clear responsibilities.
+Оберіть найменшу трансформацію, яка забезпечує прогрес:
 
-### Decision Criteria
-- Does this reduce cognitive load for the next reader?
-- Does this make the code easier to test?
-- Does this reduce the blast radius of future changes?
-- If none of the above: don't refactor it.
+### Поширені прийоми рефакторингу
 
-## 3. Execute Incrementally
+* **Виділення функції (Extract function)**: Винесіть блок коду в іменовану функцію, коли він має чітке призначення.
+* **Вбудовування функції (Inline function)**: Видаліть функцію, яка додає зайвий рівень непрямості (indirection) без додавання зрозумілості.
+* **Перейменування (Rename)**: Змініть назви так, щоб вони передавали намір (змінні, функції, типи, файли).
+* **Виділення типу/інтерфейсу (Extract type/interface)**: Винесіть вбудовані (inline) типи в іменовані оголошення.
+* **Спрощення умов (Simplify conditionals)**: Замініть вкладені конструкції `if/else` на ранні повернення (early returns), захисні умови (guard clauses) або таблиці пошуку (lookup tables).
+* **Видалення мертвого коду (Remove dead code)**: Видаліть недосяжний код, невикористовувані імпорти та закоментовані блоки.
+* **Зменшення кількості параметрів (Reduce parameters)**: Згрупуйте пов'язані параметри в об'єкт налаштувань (options object).
+* **Розділення модуля (Split module)**: Розбийте великий файл на сфокусовані модулі з чіткими зонами відповідальності.
 
-- Make one refactoring at a time.
-- After each change, verify tests still pass.
-- Commit or checkpoint after each successful step.
-- If a step breaks something, revert it and try a smaller step.
+### Критерії прийняття рішень
 
-## 4. Verify
+* Чи зменшує це когнітивне навантаження для наступного читача коду?
+* Чи робить це код простішим для тестування?
+* Чи зменшує це радіус ураження (blast radius) майбутніх змін?
+* Якщо жоден із пунктів не виконується — не проводьте рефакторинг.
 
-After all changes:
-- Run the full test suite.
-- Check that all callers still compile and work correctly.
-- Verify no behavior has changed (same inputs → same outputs).
-- Review the diff: is the code genuinely simpler, or just different?
+## 3. Виконуйте рефакторинг інкрементально
 
-## 5. Report
+* Робіть по одному рефакторингу за раз.
+* Після кожної зміни перевіряйте, чи тести все ще проходять.
+* Робіть коміт або контрольну точку (checkpoint) після кожного успішного кроку.
+* Якщо крок щось ламає, відкотіть його та спробуйте зробити менший крок.
 
-Summarize:
-- What was refactored and why.
-- Which files changed.
-- Any behavior that looks different but is equivalent.
-- Anything left incomplete or worth refactoring next.
+## 4. Перевірте результат (Verify)
+
+Після внесення всіх змін:
+
+* Запустіть повний набір тестів.
+* Перевірте, що всі місця виклику все ще компілюються та працюють коректно.
+* Переконайтеся, що поведінка не змінилася (ті самі вхідні дані → ті самі вихідні дані).
+* Перегляньте зміни (diff): чи став код справді простішим, чи просто іншим?
+
+## 5. Складіть звіт
+
+Підсумуйте:
+
+* Що було відрефакторено і чому.
+* Які файли було змінено.
+* Будь-яку поведінку, яка виглядає інакше, але є еквівалентною.
+* Усе, що залишилося незавершеним або що варто відрефакторити наступним.

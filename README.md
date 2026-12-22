@@ -1,8 +1,8 @@
-# Agent Squad Plugin
+# Плагін Agent Squad
 
-Spin up background subagents from any Cline SDK agent. Each subagent runs as its own session with its own provider, model, and system prompt — useful for parallel recon, planning, implementation, and review.
+Запускайте фонових субагентів із будь-якого агента Cline SDK. Кожен субагент працює у власній сесії зі своїм провайдером, моделлю та системним промптом — це зручно для паралельної розвідки, планування, реалізації та рев'ю.
 
-## Quick start
+## Швидкий старт
 
 ```ts
 import { ClineCore } from "@cline/core";
@@ -23,31 +23,31 @@ await cline.start({
 });
 ```
 
-Pass the plugin **directory** as the path. The loader reads `package.json` and discovers entry points from the `cline.plugins` field.
+Як шлях передавайте **директорію** плагіна. Завантажувач зчитує `package.json` та знаходить точки входу в полі `cline.plugins`.
 
-## Tools
+## Інструменти
 
-| Tool | Purpose |
+| Інструмент | Призначення |
 |---|---|
-| `start_subagent` | Start a subagent in the background and return a session ID immediately. |
-| `message_subagent` | Send a follow-up message to a running subagent. |
-| `get_subagent` | Poll status, output, or error for a subagent session. |
-| `list_agent_presets` | List bundled, global, and project agent presets. |
-| `list_skills` / `get_skill` | Discover and load loadable skill instructions. |
-| `save_handoff` / `read_handoff` | Share text between subagents in the same conversation. |
+| `start_subagent` | Запускає субагента у фоновому режимі та одразу повертає ідентифікатор сесії (session ID). |
+| `message_subagent` | Надсилає додаткове повідомлення активному субагенту. |
+| `get_subagent` | Перевіряє статус, результат роботи або помилку сесії субагента. |
+| `list_agent_presets` | Виводить список вбудованих, глобальних та проєктних пресетів агентів. |
+| `list_skills` / `get_skill` | Знаходить та завантажує інструкції навичок (skills). |
+| `save_handoff` / `read_handoff` | Дозволяє обмінюватися текстом між субагентами в межах однієї розмови. |
 
-`start_subagent` accepts `preset` and/or `instructions`. When `preset` is omitted it defaults to `phantom` (configurable via `CLINE_SUBAGENT_DEFAULT_PRESET`).
+`start_subagent` приймає параметри `preset` та/або `instructions`. Якщо `preset` не вказано, за замовчуванням використовується `phantom` (налаштовується через `CLINE_SUBAGENT_DEFAULT_PRESET`).
 
-## Bundled agents
+## Вбудовані агенти
 
-| Agent | Model | Role |
+| Агент | Модель | Роль |
 |---|---|---|
-| `phantom` | `google/gemini-3-flash-preview` | Fast codebase recon — maps structure, surfaces conventions, never implements. |
-| `oracle` | `anthropic/claude-opus-4.6` | Opinionated planning — challenges assumptions and produces execution-ready plans. |
-| `anvil` | `anthropic/claude-opus-4.6` | Surgical implementation — reads before writing, stays in scope, reports exact diffs. |
-| `inquisitor` | `openai/gpt-5.5` | Adversarial review — finds bugs, severity-ranks findings. |
+| `phantom` | `google/gemini-3-flash-preview` | Швидка розвідка кодової бази — складає карту структури, виявляє домовленості (conventions), ніколи не вносить змін у код. |
+| `oracle` | `anthropic/claude-opus-4.6` | Принципове планування — ставить під сумнів припущення та створює готові до виконання плани. |
+| `anvil` | `anthropic/claude-opus-4.6` | Точкова реалізація — читає перед записом, не виходить за межі завдання, звітує про точні зміни (diffs). |
+| `inquisitor` | `openai/gpt-5.5` | Критичне рев'ю (adversarial review) — знаходить баги та ранжує виявлені проблеми за рівнем критичності. |
 
-### Typical orchestration
+### Типова оркестрація
 
 ```
 parent → start_subagent(preset: "phantom", task: "Map the auth module")
@@ -58,57 +58,57 @@ parent → start_subagent(preset: "phantom", task: "Map the auth module")
        → start_subagent(preset: "inquisitor", task: "Review anvil's changes")
 ```
 
-## Custom agents and skills
+## Власні агенти та навички
 
-Drop a Markdown file with YAML frontmatter into one of these directories. Project overrides global, global overrides bundled (by `name`).
+Помістіть файл Markdown із заголовком YAML (YAML frontmatter) в одну з наведених нижче директорій. Проєктні налаштування перевизначають глобальні, а глобальні — вбудовані (за полем `name`).
 
-| Kind | Bundled | Global | Project |
+| Тип | Вбудовані | Глобальні | Проєктні |
 |---|---|---|---|
-| Agents | `agents/` next to `index.ts` | `~/.cline/data/settings/agents/` | `<cwd>/.cline/agents/` |
-| Skills | `skills/` next to `index.ts` | `~/.cline/data/settings/skills/` | `<cwd>/.cline/skills/` |
+| Агенти | `agents/` поруч з `index.ts` | `~/.cline/data/settings/agents/` | `<cwd>/.cline/agents/` |
+| Навички | `skills/` поруч з `index.ts` | `~/.cline/data/settings/skills/` | `<cwd>/.cline/skills/` |
 
-Agent file:
+Файл агента:
 
 ```markdown
 ---
 name: my-agent
-description: One-line description shown in list_agent_presets
+description: Однорядковий опис, що відображається в list_agent_presets
 providerId: cline
 modelId: anthropic/claude-sonnet-4.6
 cwd: ./src
 maxIterations: 25
 ---
 
-You are a specialized agent that...
+Ти спеціалізований агент, який...
 ```
 
-Skill file:
+Файл навички:
 
 ```markdown
 ---
 name: my-skill
-description: What this skill teaches
+description: Чого навчає ця навичка
 ---
 
-When performing this task, follow these steps...
+Під час виконання цього завдання дотримуйся таких кроків...
 ```
 
-Skills are reusable instructions any agent can pull in at runtime via `get_skill`. Bundled skills include `code-review`, `test-generation`, `refactoring`, `debugging`, `api-design`, `migration`, and `documentation`.
+Навички — це багаторазові інструкції, які будь-який агент може підвантажити під час роботи за допомогою `get_skill`. До вбудованих навичок належать `code-review`, `test-generation`, `refactoring`, `debugging`, `api-design`, `migration` та `documentation`.
 
-## Handoff store
+## Сховище передачі даних (Handoff store)
 
-Subagents in the same conversation share a small file store, scoped to the conversation ID:
+Субагенти в межах однієї розмови мають спільне невелике файлове сховище, прив'язане до ID розмови:
 
-- `save_handoff({ path, content })` — writes a file
-- `read_handoff({ path })` — reads it back
+- `save_handoff({ path, content })` — записує файл
+- `read_handoff({ path })` — зчитує його назад
 
-Files live under `~/.cline/data/plugins/subagents/handoffs/<conversationId>/`. Paths are validated to prevent traversal.
+Файли зберігаються за шляхом `~/.cline/data/plugins/subagents/handoffs/<conversationId>/`. Шляхи проходять валідацію для запобігання виходу за межі директорії (path traversal).
 
-## Configuration
+## Конфігурація
 
-All optional. Environment variables override defaults:
+Усі параметри є необов'язковими. Змінні середовища перевизначають значення за замовчуванням:
 
-| Variable | Default |
+| Змінна | За замовчуванням |
 |---|---|
 | `CLINE_SUBAGENT_PROVIDER_ID` | `cline` |
 | `CLINE_SUBAGENT_MODEL_ID` | `anthropic/claude-sonnet-4.6` |
@@ -117,15 +117,15 @@ All optional. Environment variables override defaults:
 | `CLINE_SUBAGENT_CWD` | `process.cwd()` |
 | `CLINE_DATA_DIR` | `~/.cline/data` |
 
-## How it works
+## Як це працює
 
-Each subagent is a full Cline SDK session created via `ClineCore.create(...)`. `start_subagent` resolves the preset, merges any overrides, starts a non-interactive session, and returns the session ID immediately. The first turn runs in the background; when it finishes (or fails) the result is stored and — unless `notifyParent: false` — pushed back to the parent session as a steer message. The parent can also poll with `get_subagent`.
+Кожен субагент — це повноцінна сесія Cline SDK, створена через `ClineCore.create(...)`. Інструмент `start_subagent` визначає пресет, об'єднує всі перевизначення, запускає неінтерактивну сесію та негайно повертає її ідентифікатор. Перший крок (turn) виконується у фоновому режимі; після завершення (або помилки) результат зберігається і — якщо не вказано `notifyParent: false` — надсилається назад у батьківську сесію як керівне повідомлення (steer message). Батьківський агент також може опитувати стан сесії через `get_subagent`.
 
-## Observability
+## Спостережуваність (Observability)
 
-The plugin reports through both host observability channels (feature-detected, so it works on hosts without them):
+Плагін передає дані через обидва канали спостережуваності хоста (визначаються динамічно, тому плагін працює і на хостах без них):
 
-- **`ctx.logger`** — structured, session-scoped logs: plugin setup, each subagent start, and queued follow-ups, tagged with the plugin name in the host's log sink.
-- **`ctx.telemetry`** — aggregated signals: a `subagents_setup` event, a `subagents.started` counter (by preset/provider), a `subagent_turn_completed` event (status, preset, finish reason), and a `subagents.turn_duration_ms` histogram. Properties are low-cardinality only — never task text or subagent output. The host namespaces everything under `plugin.` and stamps `plugin_name`.
+- **`ctx.logger`** — структуровані логи, прив'язані до сесії: налаштування плагіна, запуск кожного субагента та поставлені в чергу додаткові повідомлення, позначені назвою плагіна у приймачі логів хоста.
+- **`ctx.telemetry`** — агреговані сигнали: подія `subagents_setup`, лічильник `subagents.started` (за пресетом/провайдером), подія `subagent_turn_completed` (статус, пресет, причина завершення) та гістограма `subagents.turn_duration_ms`. Властивості мають лише низьку кардинальність (low-cardinality) — текст завдання чи вивід субагента ніколи не передаються. Хост додає до всього простір імен `plugin.` та мітку `plugin_name`.
 
-See [`telemetry.ts`](../telemetry.ts) for the full `ctx.telemetry` / `ctx.logger` contract.
+Повний контракт `ctx.telemetry` / `ctx.logger` дивіться у файлі [`telemetry.ts`](../telemetry.ts).

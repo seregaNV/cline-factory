@@ -1,62 +1,62 @@
 ---
 name: debugging
-description: Systematic debugging — reproduce, isolate, diagnose, and fix bugs with root-cause analysis.
+description: Систематичне налагодження (debugging) — відтворення, ізоляція, діагностика та виправлення багів з аналізом першопричин.
 ---
 
-# Debugging Skill
+# Навичка налагодження (Debugging Skill)
 
-When debugging an issue, follow this systematic process:
+Під час налагодження проблеми дотримуйтеся цього систематичного процесу:
 
-## 1. Understand the Bug
+## 1. Зрозумійте баг
 
-- Read the error message, stack trace, and any logs carefully.
-- Reproduce the issue. If you can't reproduce it, you can't verify a fix.
-- Identify the expected behavior vs. actual behavior.
-- Note the environment: OS, runtime version, configuration, input data.
+- Уважно прочитайте повідомлення про помилку, трасування стека (stack trace) та всі логи.
+- Відтворіть проблему. Якщо ви не можете її відтворити, ви не зможете перевірити виправлення.
+- Визначте очікувану поведінку на противагу фактичній.
+- Зафіксуйте параметри середовища: ОС, версію середовища виконання (runtime), конфігурацію, вхідні дані.
 
-## 2. Isolate
+## 2. Ізолюйте проблему
 
-Narrow the scope using binary search:
+Звузьте область пошуку, використовуючи метод бінарного пошуку:
 
-- **Which file?** Trace the stack trace or data flow to the origin.
-- **Which function?** Add logging or breakpoints at entry/exit of suspect functions.
-- **Which line?** Check variable values before and after the suspect operation.
-- **Which input?** Find the minimal input that triggers the bug.
+- **Який файл?** Відстежте трасування стека або потік даних до першоджерела.
+- **Яка функція?** Додайте логування або точки зупинки (breakpoints) на вході та виході підозрілих функцій.
+- **Який рядок?** Перевірте значення змінних до та після підозрілої операції.
+- **Які вхідні дані?** Знайдіть мінімальний набір вхідних даних, що викликає баг.
 
-### Common Isolation Techniques
-- Comment out code blocks to find the trigger.
-- Add temporary `console.log` / `console.error` with labeled values.
-- Use a debugger to step through execution.
-- Write a minimal reproduction test case.
+### Поширені техніки ізоляції
+- Коментуйте блоки коду, щоб знайти тригер проблеми.
+- Додавайте тимчасові `console.log` / `console.error` із підписаними значеннями.
+- Використовуйте відладчик (debugger) для покрокового виконання коду.
+- Напишіть мінімальний тест-кейс для відтворення помилки.
 
-## 3. Diagnose
+## 3. Проведіть діагностику
 
-Once isolated, determine the root cause:
+Після ізоляції визначте першопричину (root cause):
 
-### Common Root Causes
-- **Type mismatch**: Runtime value doesn't match expected type (null, undefined, wrong shape).
-- **State mutation**: Shared state modified unexpectedly by another code path.
-- **Race condition**: Timing-dependent behavior in async or concurrent code.
-- **Off-by-one**: Loop bounds, array indexing, or string slicing errors.
-- **Missing error handling**: Unhandled promise rejection, uncaught exception, or swallowed error.
-- **Stale reference**: Closure capturing a variable that changes, or cached data that's outdated.
-- **Environment difference**: Works locally but fails in CI/production due to config, permissions, or versions.
+### Поширені першопричини
+- **Невідповідність типів (Type mismatch)**: значення під час виконання не відповідає очікуваному типу (`null`, `undefined`, неправильна структура).
+- **Мутація стану (State mutation)**: спільний стан неочікувано змінюється іншою гілкою коду.
+- **Стан гонитви (Race condition)**: поведінка, що залежить від таймінгів в асинхронному або паралельному коді.
+- **Помилка на одиницю (Off-by-one)**: помилки в межах циклів, індексації масивів або зрізах рядків.
+- **Відсутня обробка помилок**: необроблене відхилення промісу (unhandled promise rejection), неперехоплений виняток або «проковтнута» помилка.
+- **Застаріле посилання (Stale reference)**: замикання (closure), що захоплює змінну, яка змінюється, або застарілі кешовані дані.
+- **Різниця середовищ**: працює локально, але падає в CI/продакшені через конфігурацію, права доступу або версії пакетів.
 
-Ask: "Why did this happen?" at least twice to get past symptoms to the root cause.
+Запитайте себе: «Чому це сталося?» щонайменше двічі, щоб дістатися від симптомів до справжньої першопричини.
 
-## 4. Fix
+## 4. Виправте проблему
 
-- Write a test that fails because of the bug (before fixing it).
-- Make the minimal change that fixes the root cause.
-- Verify the test now passes.
-- Check for the same pattern elsewhere in the codebase.
-- Run the full test suite to confirm no regressions.
+- Напишіть тест, який падає через цей баг (до того, як виправляти його).
+- Внесіть мінімальні зміни, які усувають першопричину.
+- Переконайтеся, що тест тепер проходить успішно.
+- Перевірте, чи не зустрічається такий самий патерн в інших місцях кодової бази.
+- Запустіть повний набір тестів, щоб переконатися у відсутності регресій.
 
-## 5. Report
+## 5. Складіть звіт
 
-Document:
-- What the bug was (symptoms and root cause).
-- How it was reproduced.
-- What the fix was and why it's correct.
-- Whether the same pattern exists elsewhere.
-- What test was added to prevent regression.
+Задокументуйте:
+- У чому полягав баг (симптоми та першопричина).
+- Як його вдалося відтворити.
+- Яким було виправлення і чому воно є коректним.
+- Чи існує такий самий патерн в інших частинах коду.
+- Який тест було додано для запобігання регресії.

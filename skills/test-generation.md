@@ -1,76 +1,76 @@
 ---
 name: test-generation
-description: Generate comprehensive test suites — unit, integration, and edge-case coverage with proper mocking strategies.
+description: Генерація комплексних наборів тестів — покриття модульних (unit), інтеграційних та граничних випадків (edge-case) із правильними стратегіями мокування.
 ---
 
-# Test Generation Skill
+# Навичка генерації тестів (Test Generation Skill)
 
-When generating tests, follow this process:
+Під час генерації тестів дотримуйтеся цього процесу:
 
-## 1. Analyze the Target
+## 1. Проаналізуйте ціль (Analyze the Target)
 
-- Read the source code thoroughly before writing any tests.
-- Identify the public API surface: exports, parameters, return types.
-- Map dependencies that need mocking or stubbing.
-- List the behavioral contracts: what must always be true?
+- Уважно прочитайте вихідний код перед написанням будь-яких тестів.
+- Визначте публічний інтерфейс API: експорти, параметри, типи значень, що повертаються.
+- Складіть карту залежностей, які потребують мокування (mocking) або створення заглушок (stubbing).
+- Перелічіть поведінкові контракти: що має завжди залишатися істинним?
 
-## 2. Plan Test Cases
+## 2. Сплануйте тест-кейси (Plan Test Cases)
 
-Organize tests into categories:
+Організуйте тести за категоріями:
 
-### Happy Path
-- Standard inputs produce expected outputs.
-- All documented use cases work correctly.
+### Успішний сценарій (Happy Path)
+- Стандартні вхідні дані дають очікувані результати.
+- Усі задокументовані сценарії використання працюють коректно.
 
-### Edge Cases
-- Empty inputs (null, undefined, empty string, empty array, 0).
-- Boundary values (min/max integers, very long strings, single-element arrays).
-- Unicode and special characters in string inputs.
+### Граничні випадки (Edge Cases)
+- Порожні вхідні дані (`null`, `undefined`, порожній рядок, порожній масив, `0`).
+- Граничні значення (мінімальні/максимальні цілі числа, дуже довгі рядки, масиви з одного елемента).
+- Символи Unicode та спеціальні символи у вхідних рядках.
 
-### Error Cases
-- Invalid input types and shapes.
-- Missing required fields.
-- Network/IO failures (timeouts, connection refused, permission denied).
-- Concurrent access and race conditions where applicable.
+### Сценарії помилок (Error Cases)
+- Некоректні типи та структури вхідних даних.
+- Відсутні обов'язкові поля.
+- Збої мережі/введення-виведення (тайм-аути, відмова у з'єднанні, відмова в доступі).
+- Паралельний доступ і стани гонитви (race conditions), де це застосовно.
 
-### Integration Points
-- Verify correct interaction with dependencies.
-- Check that mocks match the real interface.
-- Test retry and fallback behavior.
+### Точки інтеграції (Integration Points)
+- Перевірте коректну взаємодію із залежностями.
+- Переконайтеся, що моки (mocks) відповідають реальному інтерфейсу.
+- Протестуйте поведінку повторних спроб (retry) та резервних сценаріїв (fallback).
 
-## 3. Write Tests
+## 3. Напишіть тести
 
-Follow these conventions:
+Дотримуйтеся таких угод:
 
-```
+```ts
 describe("ModuleName", () => {
   describe("functionName", () => {
     it("should [expected behavior] when [condition]", () => {
-      // Arrange — set up inputs and mocks
-      // Act — call the function
-      // Assert — verify the result
+      // Arrange — підготовка вхідних даних та моків
+      // Act — виклик функції
+      // Assert — перевірка результату
     });
   });
 });
 ```
 
-### Mocking Strategy
-- Mock at the boundary (network, filesystem, database), not internal functions.
-- Use dependency injection where possible instead of module mocking.
-- Verify mock call counts and arguments, not just return values.
-- Reset mocks between tests to prevent state leakage.
+### Стратегія мокування (Mocking Strategy)
+- Мокуйте на межі системи (мережа, файлова система, база даних), а не внутрішні функції.
+- Використовуйте впровадження залежностей (dependency injection), де це можливо, замість мокування модулів.
+- Перевіряйте кількість викликів моків та передані аргументи, а не лише значення, що повертаються.
+- Скидайте моки між тестами, щоб запобігти витоку стану (state leakage).
 
-### Assertions
-- Assert on specific values, not just truthiness.
-- Check error messages and types, not just that an error was thrown.
-- Use snapshot tests sparingly — only for stable, complex output.
-- Verify side effects (files written, events emitted, logs produced).
+### Твердження (Assertions)
+- Перевіряйте конкретні значення, а не просто істинність (truthiness).
+- Перевіряйте повідомлення про помилки та їхні типи, а не лише факт викидання помилки.
+- Використовуйте снепшот-тести (snapshot tests) обережно — лише для стабільного, складного виводу.
+- Перевіряйте побічні ефекти (записані файли, згенеровані події, створені логи).
 
-## 4. Quality Checks
+## 4. Перевірки якості (Quality Checks)
 
-Before finalizing:
-- Run the tests and confirm they pass.
-- Verify each test fails when the behavior it tests is broken.
-- Check that tests are independent and can run in any order.
-- Ensure test names describe the behavior, not the implementation.
-- Remove any redundant tests that don't add coverage.
+Перед фіналізацією:
+- Запустіть тести та переконайтеся, що вони проходять.
+- Перевірте, що кожен тест падає, коли поведінка, яку він тестує, порушується.
+- Переконайтеся, що тести незалежні й можуть запускатися в будь-якому порядку.
+- Перевірте, що назви тестів описують поведінку, а не реалізацію.
+- Видаліть будь-які надлишкові тести, які не додають покриття.

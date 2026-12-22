@@ -1,77 +1,77 @@
 ---
 name: migration
-description: Plan and execute data or schema migrations — database, config, and API migrations with rollback strategies.
+description: Планування та виконання міграцій даних або схем — міграції баз даних, конфігурацій та API зі стратегіями відкату (rollback).
 ---
 
-# Migration Skill
+# Навичка міграції (Migration Skill)
 
-When planning or executing a migration (database schema, data transformation, config format, or API version), follow this process:
+Під час планування або виконання міграції (схеми бази даних, трансформації даних, формату конфігурації чи версії API) дотримуйтеся цього процесу:
 
-## 1. Assess Scope
+## 1. Оцініть масштаб (Assess Scope)
 
-- What is being migrated? (Schema, data, config, API contract)
-- How much data is affected? (Row count, file count, consumer count)
-- What is the downtime tolerance? (Zero-downtime, maintenance window, offline)
-- What systems depend on the current state?
+- Що саме мігрується? (Схема, дані, конфігурація, контракт API)
+- Який обсяг даних зачіпається? (Кількість рядків, кількість файлів, кількість споживачів)
+- Яка допустимість простою (downtime tolerance)? (Нульовий простій / zero-downtime, вікно технічного обслуговування, офлайн)
+- Які системи залежать від поточного стану?
 
-## 2. Plan the Migration
+## 2. Сплануйте міграцію
 
-### Strategy Selection
+### Вибір стратегії
 
-- **Expand-Contract** (preferred for zero-downtime):
-  1. Expand: Add new columns/fields/endpoints alongside old ones.
-  2. Migrate: Backfill data, update consumers to use new format.
-  3. Contract: Remove old columns/fields/endpoints.
+- **Expand-Contract (Розширення-Стиснення)** (переважний варіант для zero-downtime):
+  1. **Expand (Розширення)**: Додайте нові стовпці/поля/ендпоінти поруч зі старими.
+  2. **Migrate (Міграція)**: Заповніть дані (backfill), оновіть споживачів для використання нового формату.
+  3. **Contract (Стиснення)**: Видаліть старі стовпці/поля/ендпоінти.
 
-- **Blue-Green**: Run old and new versions in parallel, switch traffic.
-- **Big Bang**: Take the system offline, migrate, bring it back. Only for small datasets or when downtime is acceptable.
+- **Blue-Green (Синьо-зелена міграція)**: Запустіть стару та нову версії паралельно, перемкніть трафік.
+- **Big Bang (Великий вибух)**: Вимкніть систему, проведіть міграцію, запустіть її знову. Підходить лише для невеликих наборів даних або коли простій є прийнятним.
 
-### Rollback Plan
+### План відкату (Rollback Plan)
 
-Every migration must have a rollback plan before execution:
-- Can the migration be reversed with a down migration?
-- Is there a backup of the current state?
-- What is the point of no return (if any)?
-- How long does rollback take?
+Кожна міграція повинна мати план відкату перед виконанням:
+- Чи можна скасувати міграцію за допомогою зворотної міграції (`down` migration)?
+- Чи є резервна копія (backup) поточного стану?
+- Де знаходиться точка неповернення (якщо вона є)?
+- Скільки часу займає відкат?
 
-## 3. Write the Migration
+## 3. Напишіть міграцію
 
-### Database Migrations
-- One migration file per logical change.
-- Include both `up` and `down` functions.
-- Use transactions where the database supports them.
-- Never modify data and schema in the same migration.
-- Test with production-scale data volumes (not just empty tables).
+### Міграції бази даних
+- Один файл міграції на одну логічну зміну.
+- Додавайте обидві функції: `up` (накат) та `down` (відкат).
+- Використовуйте транзакції там, де база даних їх підтримує.
+- Ніколи не змінюйте дані та схему в одній міграції.
+- Тестуйте на обсягах даних, наближених до продакшену (а не лише на порожніх таблицях).
 
-### Data Migrations
-- Process in batches to avoid memory exhaustion and lock contention.
-- Log progress (processed X of Y records).
-- Handle partial failures: make migrations idempotent so they can be re-run.
-- Validate data after migration (row counts, checksums, spot checks).
+### Міграції даних
+- Обробляйте дані пакетами (batches), щоб уникнути вичерпання пам'яті та блокувань (lock contention).
+- Логуйте прогрес (оброблено X із Y записів).
+- Обробляйте часткові збої: робіть міграції ідемпотентними (idempotent), щоб їх можна було безпечно перезапустити.
+- Валідуйте дані після міграції (кількість рядків, контрольні суми, вибіркові перевірки).
 
-### Config Migrations
-- Read old format, write new format, validate round-trip.
-- Preserve comments and ordering where possible.
-- Provide a CLI command or script users can run.
+### Міграції конфігурацій
+- Зчитайте старий формат, запишіть новий формат, перевірте зворотну сумісність (round-trip).
+- Зберігайте коментарі та порядок полів, де це можливо.
+- Надайте CLI-команду або скрипт, який користувачі зможуть запустити.
 
-## 4. Test
+## 4. Протестуйте
 
-- Run the migration on a copy of production data.
-- Verify the application works correctly after migration.
-- Run the rollback and verify the application works on the old state.
-- Test the migration under load if zero-downtime is required.
+- Запустіть міграцію на копії продакшн-даних.
+- Переконайтеся, що застосунок працює коректно після міграції.
+- Виконайте відкат (rollback) і переконайтеся, що застосунок працює на старому стані.
+- Протестуйте міграцію під навантаженням, якщо вимагається нульовий простій (zero-downtime).
 
-## 5. Execute
+## 5. Виконайте міграцію
 
-- Take a backup before starting.
-- Run the migration with monitoring (error rates, latency, disk usage).
-- Verify success criteria immediately after completion.
-- Keep the rollback plan ready for the agreed monitoring period.
+- Зробіть резервну копію перед початком.
+- Запустіть міграцію з увімкненим моніторингом (рівень помилок, затримки, використання диска).
+- Перевірте критерії успішності одразу після завершення.
+- Тримайте план відкату напоготові протягом узгодженого періоду моніторингу.
 
-## 6. Report
+## 6. Складіть звіт
 
-Document:
-- What was migrated and why.
-- Duration and any issues encountered.
-- Verification results.
-- Rollback status (available / expired / not needed).
+Задокументуйте:
+- Що було мігровано і чому.
+- Тривалість процесу та будь-які проблеми, що виникли.
+- Результати верифікації.
+- Статус відкату (доступний / термін дії минув / не потрібен).

@@ -1,83 +1,83 @@
 ---
 name: documentation
-description: Write clear technical documentation — READMEs, API docs, architecture guides, and inline comments.
+description: Написання зрозумілої технічної документації — README, документації API, архітектурних посібників та вбудованих коментарів у коді.
 ---
 
-# Documentation Skill
+# Навичка написання документації (Documentation Skill)
 
-When writing or improving documentation, follow these principles:
+Під час написання або покращення документації дотримуйтеся таких принципів:
 
-## 1. Know Your Audience
+## 1. Знайте свою аудиторію
 
-- **README**: New developers evaluating or onboarding to the project.
-- **API docs**: Developers integrating with the API.
-- **Architecture docs**: Team members understanding system design.
-- **Inline comments**: Future maintainers (including yourself in 6 months).
+- **README**: Нові розробники, які оцінюють проєкт або проходять онбординг.
+- **Документація API**: Розробники, які інтегруються з вашим API.
+- **Архітектурна документація**: Члени команди, які вивчають дизайн та будову системи.
+- **Вбудовані коментарі (Inline comments)**: Майбутні мейнтейнери (включно з вами через 6 місяців).
 
-## 2. README Structure
+## 2. Структура README
 
-A good README answers these questions in order:
+Хороший README відповідає на ці запитання по черзі:
 
-1. **What is this?** One paragraph. What problem does it solve?
-2. **Quick start**: The fastest path from zero to working. Copy-pasteable commands.
-3. **Installation**: Prerequisites, install steps, configuration.
-4. **Usage**: Common use cases with code examples.
-5. **API reference**: If small enough; otherwise link to generated docs.
-6. **Configuration**: All options with defaults and descriptions.
-7. **Contributing**: How to set up dev environment, run tests, submit changes.
-8. **License**: One line.
+1. **Що це таке?** Один абзац. Яку проблему вирішує проєкт?
+2. **Швидкий старт (Quick start)**: Найшвидший шлях від нуля до робочого стану. Команди, готові до копіювання та вставки.
+3. **Встановлення (Installation)**: Передумови (prerequisites), кроки встановлення, конфігурація.
+4. **Використання (Usage)**: Поширені сценарії використання з прикладами коду.
+5. **Довідник API (API reference)**: Якщо він невеликий; інакше — посилання на згенеровану документацію.
+6. **Конфігурація (Configuration)**: Усі опції зі значеннями за замовчуванням та описами.
+7. **Внесок у проєкт (Contributing)**: Як налаштувати середовище розробки, запустити тести та надіслати зміни.
+8. **Ліцензія (License)**: Один рядок.
 
-## 3. API Documentation
+## 3. Документація API
 
-For each endpoint, function, or method:
+Для кожного ендпоінта, функції або методу вкажіть:
 
-```
+```markdown
 ### functionName(param1, param2, options?)
 
-Brief description of what it does.
+Короткий опис того, що робить функція.
 
-**Parameters:**
-- `param1` (string, required) — What this parameter controls.
-- `param2` (number, optional, default: 10) — What this parameter controls.
-- `options.verbose` (boolean, default: false) — Enable verbose output.
+**Параметри:**
+- `param1` (string, обов'язковий) — За що відповідає цей параметр.
+- `param2` (number, необов'язковий, за замовчуванням: 10) — За що відповідає цей параметр.
+- `options.verbose` (boolean, за замовчуванням: false) — Увімкнути детальний вивід.
 
-**Returns:** `Promise<Result>` — Description of the return value.
+**Повертає:** `Promise<Result>` — Опис значення, що повертається.
 
-**Throws:**
-- `ValidationError` — When input is invalid.
-- `NotFoundError` — When the resource doesn't exist.
+**Винятки (Throws):**
+- `ValidationError` — Коли вхідні дані некоректні.
+- `NotFoundError` — Коли ресурс не існує.
 
-**Example:**
+**Приклад:**
 ```ts
 const result = await functionName("input", 5);
 ```
 ```
 
-## 4. Architecture Documentation
+## 4. Архітектурна документація
 
-- Start with a high-level diagram (Mermaid, ASCII, or image).
-- Describe each component's responsibility in one sentence.
-- Document data flow for the most important operations.
-- List key design decisions and their rationale.
-- Note known limitations and planned improvements.
+- Починайте з високорівневої діаграми (Mermaid, ASCII або зображення).
+- Опишіть зону відповідальності кожного компонента одним реченням.
+- Задокументуйте потік даних (data flow) для найважливіших операцій.
+- Перелічіть ключові архітектурні рішення та їх обґрунтування.
+- Зазначте відомі обмеження та заплановані покращення.
 
-## 5. Inline Comments
+## 5. Вбудовані коментарі (Inline Comments)
 
-Write comments that explain **why**, not **what**:
+Пишіть коментарі, які пояснюють **чому**, а не **що**:
 
-- ✅ `// Retry 3 times because the upstream API has transient 503s during deploys`
-- ❌ `// Retry 3 times`
-- ✅ `// Sort descending so the most recent entry is first for the dashboard`
-- ❌ `// Sort the array`
+- ✅ `// Повторити 3 рази, оскільки зовнішній API видає тимчасові помилки 503 під час деплою`
+- ❌ `// Повторити 3 рази`
+- ✅ `// Сортувати за спаданням, щоб найсвіжіший запис був першим на дашборді`
+- ❌ `// Відсортувати масив`
 
-Never comment obvious code. If code needs a comment to explain what it does, refactor the code to be self-explanatory first.
+Ніколи не коментуйте очевидний код. Якщо коду потрібен коментар для пояснення того, що він робить, спочатку відрефакторіть код так, щоб він став самодокументованим.
 
-## 6. Quality Checklist
+## 6. Чекліст якості
 
-Before finalizing documentation:
-- [ ] All code examples compile and run.
-- [ ] No broken links.
-- [ ] Consistent formatting and terminology.
-- [ ] No outdated information from previous versions.
-- [ ] Spelling and grammar checked.
-- [ ] Table of contents for documents longer than 3 sections.
+Перед фіналізацією документації перевірте:
+- [ ] Усі приклади коду компілюються та виконуються.
+- [ ] Немає битих посилань.
+- [ ] Єдиний стиль форматування та термінології.
+- [ ] Відсутня застаріла інформація з попередніх версій.
+- [ ] Перевірено орфографію та граматику.
+- [ ] Додано зміст (Table of contents) для документів, що мають більше ніж 3 розділи.

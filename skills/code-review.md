@@ -1,61 +1,61 @@
 ---
 name: code-review
-description: Structured code review — security, correctness, performance, and maintainability analysis with severity-ranked findings.
+description: Структуроване рев'ю коду — аналіз безпеки, коректності, продуктивності та підтримуваності з ранжуванням знахідок за рівнем критичності.
 ---
 
-# Code Review Skill
+# Навичка рев'ю коду (Code Review Skill)
 
-When reviewing code, follow this structured process:
+Під час проведення рев'ю коду дотримуйтеся цього структурованого процесу:
 
-## 1. Scope the Review
+## 1. Визначення обсягу рев'ю (Scope the Review)
 
-- Identify all changed files and their relationships.
-- Understand the intent: what problem does this change solve?
-- Note any files that *should* have changed but didn't.
+- Визначте всі змінені файли та зв'язки між ними.
+- Зрозумійте намір: яку саме проблему вирішує ця зміна?
+- Зверніть увагу на файли, які *мали б* бути змінені, але залишилися без змін.
 
-## 2. Correctness Pass
+## 2. Перевірка коректності (Correctness Pass)
 
-- Trace data flow through every changed path.
-- Check edge cases: null/undefined, empty collections, boundary values.
-- Verify error handling: are errors caught, propagated, and surfaced correctly?
-- Look for off-by-one errors, race conditions, and state mutation bugs.
-- Confirm types match runtime expectations (especially `any`, casts, and assertions).
+- Відстежте потік даних через кожен змінений шлях виконання.
+- Перевірте граничні випадки (edge cases): `null`/`undefined`, порожні колекції, граничні значення.
+- Перевірте обробку помилок: чи коректно помилки перехоплюються, передаються далі та відображаються?
+- Шукайте помилки на одиницю (off-by-one), стани гонитви (race conditions) та баги, пов'язані зі зміною стану (state mutation).
+- Переконайтеся, що типи відповідають очікуванням під час виконання (особливо `any`, приведення типів (casts) та твердження (assertions)).
 
-## 3. Security Pass
+## 3. Перевірка безпеки (Security Pass)
 
-- Flag unvalidated user input reaching sensitive operations (SQL, shell, file paths, URLs).
-- Check authentication and authorization on every new endpoint or handler.
-- Look for secrets in code, logs, or error messages.
-- Verify CORS, CSP, and other security headers if applicable.
-- Check for timing attacks in comparison operations.
+- Позначайте невалідовані вхідні дані користувача, що потрапляють у чутливі операції (SQL, shell, шляхи до файлів, URL-адреси).
+- Перевіряйте автентифікацію та авторизацію на кожному новому ендпоінті або обробнику (handler).
+- Шукайте секрети (ключі, паролі, токени) у коді, логах або повідомленнях про помилки.
+- Перевіряйте налаштування CORS, CSP та інших заголовків безпеки, якщо це доречно.
+- Перевіряйте операції порівняння на вразливість до атак за часом (timing attacks).
 
-## 4. Performance Pass
+## 4. Перевірка продуктивності (Performance Pass)
 
-- Identify N+1 queries, unbounded loops, and unnecessary allocations.
-- Check for missing indexes on new database queries.
-- Look for blocking operations on hot paths.
-- Verify pagination and limits on list operations.
-- Note any operations that scale poorly with input size.
+- Виявляйте запити N+1, необмежені цикли та зайві виділення пам'яті.
+- Перевіряйте наявність індексів для нових запитів до бази даних.
+- Шукайте блокуючі операції на критичних ділянках виконання (hot paths).
+- Перевіряйте наявність пагінації та лімітів для операцій, що повертають списки.
+- Відзначайте будь-які операції, які погано масштабуються зі збільшенням обсягу вхідних даних.
 
-## 5. Maintainability Pass
+## 5. Перевірка підтримуваності (Maintainability Pass)
 
-- Evaluate naming: do names communicate intent?
-- Check abstraction boundaries: is coupling introduced or reduced?
-- Look for duplicated logic that should be shared.
-- Verify tests cover the new behavior and edge cases.
-- Note missing documentation for public APIs.
+- Оцініть іменування: чи передають назви суть і намір?
+- Перевірте межі абстракцій: чи посилюється, чи зменшується зв'язаність (coupling)?
+- Шукайте дубльовану логіку, яку варто винести для повторного використання.
+- Переконайтеся, що тести покривають нову поведінку та граничні випадки.
+- Зверніть увагу на відсутність документації для публічних API.
 
-## 6. Report Format
+## 6. Формат звіту
 
-Organize findings by severity:
+Організуйте знахідки за рівнем критичності (severity):
 
-- **Critical**: Must fix before merge. Bugs, security issues, data loss risks.
-- **Major**: Should fix. Design problems, missing error handling, performance issues.
-- **Minor**: Worth noting. Style, naming, minor improvements.
-- **Positive**: Non-obvious good decisions worth calling out (keep brief).
+- **Критичні (Critical)**: Обов'язково виправити перед злиттям (merge). Баги, вразливості безпеки, ризики втрати даних.
+- **Значні (Major)**: Варто виправити. Проблеми архітектури/дизайну, відсутність обробки помилок, проблеми продуктивності.
+- **Незначні (Minor)**: Варто взяти до уваги. Стиль коду, іменування, дрібні покращення.
+- **Позитивні моменти (Positive)**: Неочевидні вдалі рішення, які варто відзначити (пишіть стисло).
 
-For each finding, include:
-1. File and line reference
-2. What the issue is
-3. Why it matters
-4. Suggested fix (concrete, not vague)
+Для кожної знахідки вкажіть:
+1. Посилання на файл та рядок коду.
+2. У чому полягає проблема.
+3. Чому це важливо.
+4. Запропоноване виправлення (конкретне, а не загальне).
