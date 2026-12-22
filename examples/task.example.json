@@ -1,0 +1,26 @@
+{
+	"schema_version": 1,
+	"task_id": "CST-2304",
+	"service": "billing",
+	"status": "done",
+	"created_at": "2026-12-21T11:00:00+02:00",
+	"finished_at": "2026-12-21T11:30:00+02:00",
+	"base": { "branch": "prod", "commit": "3f9c2ab41d7e" },
+	"work": { "branch": "feature/cst-2304", "head_commit": "77aa11bb22cc" },
+	"prompt": {
+		"file": "prompt.md",
+		"sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+		"prompt_version": "0.1.0+a1b2c3d4",
+		"plugin_version": "0.1.0"
+	},
+	"summary": "Added invoice status endpoint with service and repository methods and tests.",
+	"files": { "summary": "summary.md", "details": "details.md" },
+	"changed_files": ["app/routes/invoice.js", "app/services/invoice.js"],
+	"pending_map_changes": [
+		{ "section": "server-routes", "kind": "structural", "files": ["app/routes/invoice.js"], "note": "new endpoint" }
+	],
+	"map": { "refresh_required": true },
+	"run_ids": ["run_task_cst2304_001"],
+	"usage": { "input_tokens": 412000, "output_tokens": 9100 },
+	"links": { "jira": "CST-2304" }
+}

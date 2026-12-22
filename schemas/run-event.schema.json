@@ -1,0 +1,5113 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"anyOf": [
+		{
+			"oneOf": [
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "run.start"
+						},
+						"kind": {
+							"anyOf": [
+								{
+									"type": "string",
+									"enum": [
+										"scan",
+										"refresh",
+										"verify",
+										"link",
+										"translate",
+										"check",
+										"task",
+										"ecosystem"
+									]
+								},
+								{
+									"type": "string",
+									"pattern": "^x[._-][a-z0-9._-]+$"
+								}
+							]
+						},
+						"label": {
+							"type": "string",
+							"maxLength": 200
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type",
+						"kind"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "run.end"
+						},
+						"status": {
+							"type": "string",
+							"enum": [
+								"ok",
+								"failed",
+								"cancelled",
+								"skipped",
+								"partial"
+							]
+						},
+						"duration_ms": {
+							"type": "number",
+							"minimum": 0
+						},
+						"usage": {
+							"type": "object",
+							"properties": {
+								"input_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"output_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"reasoning_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"cache_read_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"cache_write_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"total_cost": {
+									"type": "number",
+									"minimum": 0
+								}
+							},
+							"required": [
+								"input_tokens",
+								"output_tokens"
+							],
+							"additionalProperties": {}
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type",
+						"status"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "stage.start"
+						},
+						"stage": {
+							"type": "string",
+							"pattern": "^[a-z][a-z0-9]*(\\.[A-Za-z0-9_-]+)*$"
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type",
+						"stage"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "stage.end"
+						},
+						"stage": {
+							"type": "string",
+							"pattern": "^[a-z][a-z0-9]*(\\.[A-Za-z0-9_-]+)*$"
+						},
+						"status": {
+							"type": "string",
+							"enum": [
+								"ok",
+								"failed",
+								"cancelled",
+								"skipped",
+								"partial"
+							]
+						},
+						"duration_ms": {
+							"type": "number",
+							"minimum": 0
+						},
+						"usage": {
+							"type": "object",
+							"properties": {
+								"input_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"output_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"reasoning_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"cache_read_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"cache_write_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"total_cost": {
+									"type": "number",
+									"minimum": 0
+								}
+							},
+							"required": [
+								"input_tokens",
+								"output_tokens"
+							],
+							"additionalProperties": {}
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type",
+						"stage",
+						"status"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "agent.start"
+						},
+						"task": {
+							"type": "object",
+							"properties": {
+								"ref": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"prompt_sha256": {
+									"type": "string",
+									"pattern": "^[0-9a-f]{64}$"
+								},
+								"prompt_chars": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								}
+							},
+							"additionalProperties": {}
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"agent",
+						"type"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "agent.end"
+						},
+						"status": {
+							"type": "string",
+							"enum": [
+								"ok",
+								"failed",
+								"cancelled",
+								"skipped",
+								"partial"
+							]
+						},
+						"iterations": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"finish_reason": {
+							"type": "string",
+							"maxLength": 60
+						},
+						"duration_ms": {
+							"type": "number",
+							"minimum": 0
+						},
+						"usage": {
+							"type": "object",
+							"properties": {
+								"input_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"output_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"reasoning_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"cache_read_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"cache_write_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"total_cost": {
+									"type": "number",
+									"minimum": 0
+								}
+							},
+							"required": [
+								"input_tokens",
+								"output_tokens"
+							],
+							"additionalProperties": {}
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type",
+						"status"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "model.call"
+						},
+						"iteration": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"finish_reason": {
+							"type": "string",
+							"maxLength": 60
+						},
+						"usage": {
+							"type": "object",
+							"properties": {
+								"input_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"output_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"reasoning_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"cache_read_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"cache_write_tokens": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"total_cost": {
+									"type": "number",
+									"minimum": 0
+								}
+							},
+							"required": [
+								"input_tokens",
+								"output_tokens"
+							],
+							"additionalProperties": {}
+						},
+						"duration_ms": {
+							"type": "number",
+							"minimum": 0
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type",
+						"iteration",
+						"usage"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "tool.call"
+						},
+						"tool": {
+							"type": "string",
+							"maxLength": 80
+						},
+						"status": {
+							"type": "string",
+							"enum": [
+								"ok",
+								"error",
+								"blocked"
+							]
+						},
+						"duration_ms": {
+							"type": "number",
+							"minimum": 0
+						},
+						"blocked_reason": {
+							"type": "string",
+							"maxLength": 200
+						},
+						"input_keys": {
+							"maxItems": 30,
+							"type": "array",
+							"items": {
+								"type": "string",
+								"maxLength": 60
+							}
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type",
+						"tool",
+						"status"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "handoff"
+						},
+						"op": {
+							"type": "string",
+							"enum": [
+								"save",
+								"read"
+							]
+						},
+						"path": {
+							"type": "string",
+							"maxLength": 200
+						},
+						"bytes": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"found": {
+							"type": "boolean"
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type",
+						"op",
+						"path"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "artifact.write"
+						},
+						"path": {
+							"type": "string",
+							"maxLength": 300
+						},
+						"kind": {
+							"type": "string",
+							"maxLength": 40
+						},
+						"bytes": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type",
+						"path",
+						"kind"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "gate.request"
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "gate.decision"
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "note"
+						},
+						"message": {
+							"type": "string",
+							"maxLength": 500
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type",
+						"message"
+					],
+					"additionalProperties": {}
+				},
+				{
+					"type": "object",
+					"properties": {
+						"v": {
+							"type": "number",
+							"const": 1
+						},
+						"ts": {
+							"type": "string",
+							"format": "date-time",
+							"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+						},
+						"seq": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"run_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+						},
+						"span_id": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						"parent_span_id": {
+							"anyOf": [
+								{
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"service": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						},
+						"agent": {
+							"type": "object",
+							"properties": {
+								"agent_id": {
+									"type": "string"
+								},
+								"role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"preset": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"session_id": {
+									"type": "string"
+								},
+								"conversation_id": {
+									"type": "string"
+								},
+								"provider_id": {
+									"type": "string"
+								},
+								"model_id": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": {}
+						},
+						"attrs": {
+							"type": "object",
+							"properties": {
+								"pipeline": {
+									"type": "object",
+									"properties": {
+										"stage": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"step": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"iteration": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"work_package": {
+											"type": "string",
+											"maxLength": 60
+										}
+									},
+									"additionalProperties": {}
+								},
+								"jira": {
+									"type": "object",
+									"properties": {
+										"key": {
+											"type": "string",
+											"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": [
+										"key"
+									],
+									"additionalProperties": {}
+								},
+								"gate": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"kind": {
+											"type": "string",
+											"enum": [
+												"human-approval",
+												"auto"
+											]
+										},
+										"decision": {
+											"type": "string",
+											"enum": [
+												"pending",
+												"approved",
+												"rejected",
+												"skipped"
+											]
+										},
+										"decided_by": {
+											"type": "string",
+											"maxLength": 80
+										},
+										"comment_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": {}
+								},
+								"review": {
+									"type": "object",
+									"properties": {
+										"round": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"reviewer_role": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"verdict": {
+											"type": "string",
+											"enum": [
+												"approved",
+												"changes_requested",
+												"skipped"
+											]
+										},
+										"findings": {
+											"type": "object",
+											"properties": {
+												"critical": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"major": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"minor": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												}
+											},
+											"additionalProperties": {}
+										}
+									},
+									"additionalProperties": {}
+								},
+								"fix_loop": {
+									"type": "object",
+									"properties": {
+										"n": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"trigger": {
+											"type": "string",
+											"enum": [
+												"checks",
+												"tests",
+												"review",
+												"human"
+											]
+										}
+									},
+									"required": [
+										"n"
+									],
+									"additionalProperties": {}
+								},
+								"checks": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"passed": {
+											"type": "boolean"
+										},
+										"details_ref": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name",
+										"passed"
+									],
+									"additionalProperties": {}
+								},
+								"tier": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"reason": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"name"
+									],
+									"additionalProperties": {}
+								},
+								"scm": {
+									"type": "object",
+									"properties": {
+										"branch": {
+											"type": "string",
+											"maxLength": 120
+										},
+										"commit": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"base_commit": {
+											"type": "string",
+											"maxLength": 40
+										}
+									},
+									"additionalProperties": {}
+								},
+								"skip_reason": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"viz": {
+									"type": "object",
+									"properties": {
+										"zone": {
+											"type": "string",
+											"maxLength": 40
+										},
+										"station": {
+											"type": "string",
+											"maxLength": 60
+										},
+										"label": {
+											"type": "string",
+											"maxLength": 80
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"type": {
+							"type": "string",
+							"const": "error"
+						},
+						"code": {
+							"type": "string",
+							"maxLength": 60
+						},
+						"message": {
+							"type": "string",
+							"maxLength": 500
+						},
+						"fatal": {
+							"type": "boolean"
+						}
+					},
+					"required": [
+						"v",
+						"ts",
+						"seq",
+						"run_id",
+						"span_id",
+						"type",
+						"message"
+					],
+					"additionalProperties": {}
+				}
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"v": {
+					"type": "number",
+					"const": 1
+				},
+				"ts": {
+					"type": "string",
+					"format": "date-time",
+					"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+				},
+				"seq": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"run_id": {
+					"type": "string",
+					"pattern": "^[A-Za-z0-9_.-]{4,80}$"
+				},
+				"span_id": {
+					"type": "string",
+					"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+				},
+				"parent_span_id": {
+					"anyOf": [
+						{
+							"type": "string",
+							"pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+						},
+						{
+							"type": "null"
+						}
+					]
+				},
+				"service": {
+					"type": "string",
+					"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+				},
+				"agent": {
+					"type": "object",
+					"properties": {
+						"agent_id": {
+							"type": "string"
+						},
+						"role": {
+							"type": "string",
+							"maxLength": 40
+						},
+						"preset": {
+							"type": "string",
+							"maxLength": 60
+						},
+						"session_id": {
+							"type": "string"
+						},
+						"conversation_id": {
+							"type": "string"
+						},
+						"provider_id": {
+							"type": "string"
+						},
+						"model_id": {
+							"type": "string"
+						}
+					},
+					"additionalProperties": {}
+				},
+				"attrs": {
+					"type": "object",
+					"properties": {
+						"pipeline": {
+							"type": "object",
+							"properties": {
+								"stage": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"step": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"zone": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"iteration": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"work_package": {
+									"type": "string",
+									"maxLength": 60
+								}
+							},
+							"additionalProperties": {}
+						},
+						"jira": {
+							"type": "object",
+							"properties": {
+								"key": {
+									"type": "string",
+									"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+								},
+								"url": {
+									"type": "string",
+									"format": "uri"
+								}
+							},
+							"required": [
+								"key"
+							],
+							"additionalProperties": {}
+						},
+						"gate": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"kind": {
+									"type": "string",
+									"enum": [
+										"human-approval",
+										"auto"
+									]
+								},
+								"decision": {
+									"type": "string",
+									"enum": [
+										"pending",
+										"approved",
+										"rejected",
+										"skipped"
+									]
+								},
+								"decided_by": {
+									"type": "string",
+									"maxLength": 80
+								},
+								"comment_ref": {
+									"type": "string",
+									"maxLength": 200
+								}
+							},
+							"required": [
+								"id"
+							],
+							"additionalProperties": {}
+						},
+						"review": {
+							"type": "object",
+							"properties": {
+								"round": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"reviewer_role": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"verdict": {
+									"type": "string",
+									"enum": [
+										"approved",
+										"changes_requested",
+										"skipped"
+									]
+								},
+								"findings": {
+									"type": "object",
+									"properties": {
+										"critical": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"major": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										"minor": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										}
+									},
+									"additionalProperties": {}
+								}
+							},
+							"additionalProperties": {}
+						},
+						"fix_loop": {
+							"type": "object",
+							"properties": {
+								"n": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"trigger": {
+									"type": "string",
+									"enum": [
+										"checks",
+										"tests",
+										"review",
+										"human"
+									]
+								}
+							},
+							"required": [
+								"n"
+							],
+							"additionalProperties": {}
+						},
+						"checks": {
+							"type": "object",
+							"properties": {
+								"name": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"passed": {
+									"type": "boolean"
+								},
+								"details_ref": {
+									"type": "string",
+									"maxLength": 200
+								}
+							},
+							"required": [
+								"name",
+								"passed"
+							],
+							"additionalProperties": {}
+						},
+						"tier": {
+							"type": "object",
+							"properties": {
+								"name": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"reason": {
+									"type": "string",
+									"maxLength": 200
+								}
+							},
+							"required": [
+								"name"
+							],
+							"additionalProperties": {}
+						},
+						"scm": {
+							"type": "object",
+							"properties": {
+								"branch": {
+									"type": "string",
+									"maxLength": 120
+								},
+								"commit": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"base_commit": {
+									"type": "string",
+									"maxLength": 40
+								}
+							},
+							"additionalProperties": {}
+						},
+						"skip_reason": {
+							"type": "string",
+							"maxLength": 200
+						},
+						"viz": {
+							"type": "object",
+							"properties": {
+								"zone": {
+									"type": "string",
+									"maxLength": 40
+								},
+								"station": {
+									"type": "string",
+									"maxLength": 60
+								},
+								"label": {
+									"type": "string",
+									"maxLength": 80
+								}
+							},
+							"additionalProperties": {}
+						}
+					},
+					"additionalProperties": {}
+				},
+				"type": {
+					"type": "string",
+					"pattern": "^x\\.[a-z0-9_.-]+$"
+				}
+			},
+			"required": [
+				"v",
+				"ts",
+				"seq",
+				"run_id",
+				"span_id",
+				"type"
+			],
+			"additionalProperties": {}
+		}
+	]
+}

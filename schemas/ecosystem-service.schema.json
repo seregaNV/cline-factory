@@ -1,0 +1,492 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"schema_version": {
+			"type": "number",
+			"const": 1
+		},
+		"name": {
+			"type": "string",
+			"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+		},
+		"type": {
+			"type": "string",
+			"pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+		},
+		"repo_dir": {
+			"type": "string",
+			"maxLength": 100
+		},
+		"summary": {
+			"type": "string",
+			"maxLength": 400
+		},
+		"hostname_env": {
+			"type": "object",
+			"properties": {
+				"name": {
+					"type": "string",
+					"pattern": "^[A-Z][A-Z0-9_]*$"
+				},
+				"value": {
+					"type": "string",
+					"maxLength": 260
+				}
+			},
+			"required": [
+				"name"
+			],
+			"additionalProperties": {}
+		},
+		"instances": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"kind": {
+						"type": "string",
+						"maxLength": 40
+					},
+					"entry": {
+						"type": "string",
+						"maxLength": 200
+					}
+				},
+				"required": [
+					"kind"
+				],
+				"additionalProperties": {}
+			}
+		},
+		"nav": {
+			"type": "object",
+			"properties": {
+				"path": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 300
+				},
+				"anchor": {
+					"type": "string",
+					"maxLength": 100
+				}
+			},
+			"required": [
+				"path"
+			],
+			"additionalProperties": {}
+		},
+		"scanned": {
+			"type": "object",
+			"properties": {
+				"commit": {
+					"type": "string",
+					"pattern": "^[0-9a-f]{7,40}$"
+				},
+				"at": {
+					"type": "string",
+					"format": "date-time",
+					"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+				},
+				"prompt_version": {
+					"type": "string",
+					"maxLength": 60
+				}
+			},
+			"required": [
+				"commit",
+				"at",
+				"prompt_version"
+			],
+			"additionalProperties": {}
+		},
+		"depends_on": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"target": {
+						"type": "string",
+						"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+					},
+					"via": {
+						"type": "string",
+						"enum": [
+							"rest",
+							"sdui",
+							"grpc",
+							"other"
+						]
+					},
+					"env_var": {
+						"type": "string",
+						"pattern": "^[A-Z][A-Z0-9_]*$"
+					},
+					"hostname": {
+						"type": "string",
+						"maxLength": 260
+					},
+					"resolution": {
+						"type": "string",
+						"enum": [
+							"confirmed",
+							"assumed",
+							"unresolved"
+						]
+					},
+					"evidence": {
+						"minItems": 1,
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"path": {
+									"type": "string",
+									"minLength": 1,
+									"maxLength": 300
+								},
+								"line": {
+									"type": "integer",
+									"exclusiveMinimum": 0,
+									"maximum": 9007199254740991
+								},
+								"line_end": {
+									"type": "integer",
+									"exclusiveMinimum": 0,
+									"maximum": 9007199254740991
+								},
+								"symbol": {
+									"type": "string",
+									"maxLength": 200
+								}
+							},
+							"required": [
+								"path"
+							],
+							"additionalProperties": {}
+						}
+					},
+					"note": {
+						"type": "string",
+						"maxLength": 300
+					}
+				},
+				"required": [
+					"target",
+					"via",
+					"resolution",
+					"evidence"
+				],
+				"additionalProperties": {}
+			}
+		},
+		"queues": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 200
+					},
+					"role": {
+						"type": "string",
+						"enum": [
+							"publisher",
+							"consumer"
+						]
+					},
+					"exchange": {
+						"type": "string",
+						"maxLength": 200
+					},
+					"routing_key": {
+						"type": "string",
+						"maxLength": 200
+					},
+					"env_var": {
+						"type": "string",
+						"pattern": "^[A-Z][A-Z0-9_]*$"
+					},
+					"resolution": {
+						"type": "string",
+						"enum": [
+							"confirmed",
+							"assumed",
+							"unresolved"
+						]
+					},
+					"evidence": {
+						"minItems": 1,
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"path": {
+									"type": "string",
+									"minLength": 1,
+									"maxLength": 300
+								},
+								"line": {
+									"type": "integer",
+									"exclusiveMinimum": 0,
+									"maximum": 9007199254740991
+								},
+								"line_end": {
+									"type": "integer",
+									"exclusiveMinimum": 0,
+									"maximum": 9007199254740991
+								},
+								"symbol": {
+									"type": "string",
+									"maxLength": 200
+								}
+							},
+							"required": [
+								"path"
+							],
+							"additionalProperties": {}
+						}
+					},
+					"note": {
+						"type": "string",
+						"maxLength": 300
+					}
+				},
+				"required": [
+					"name",
+					"role",
+					"resolution",
+					"evidence"
+				],
+				"additionalProperties": {}
+			}
+		},
+		"stores": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"kind": {
+						"type": "string",
+						"enum": [
+							"sql",
+							"mongo",
+							"elasticsearch",
+							"redis",
+							"keydb",
+							"memcached",
+							"other"
+						]
+					},
+					"env_var": {
+						"type": "string",
+						"pattern": "^[A-Z][A-Z0-9_]*$"
+					},
+					"logical_name": {
+						"type": "string",
+						"maxLength": 200
+					},
+					"access": {
+						"type": "string",
+						"enum": [
+							"read",
+							"write",
+							"readwrite",
+							"unknown"
+						]
+					},
+					"resolution": {
+						"type": "string",
+						"enum": [
+							"confirmed",
+							"assumed",
+							"unresolved"
+						]
+					},
+					"evidence": {
+						"minItems": 1,
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"path": {
+									"type": "string",
+									"minLength": 1,
+									"maxLength": 300
+								},
+								"line": {
+									"type": "integer",
+									"exclusiveMinimum": 0,
+									"maximum": 9007199254740991
+								},
+								"line_end": {
+									"type": "integer",
+									"exclusiveMinimum": 0,
+									"maximum": 9007199254740991
+								},
+								"symbol": {
+									"type": "string",
+									"maxLength": 200
+								}
+							},
+							"required": [
+								"path"
+							],
+							"additionalProperties": {}
+						}
+					},
+					"note": {
+						"type": "string",
+						"maxLength": 300
+					}
+				},
+				"required": [
+					"kind",
+					"access",
+					"resolution",
+					"evidence"
+				],
+				"additionalProperties": {}
+			}
+		},
+		"contracts": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+					},
+					"kind": {
+						"type": "string",
+						"enum": [
+							"rest",
+							"queue-message",
+							"sdui",
+							"event"
+						]
+					},
+					"direction": {
+						"type": "string",
+						"enum": [
+							"provides",
+							"consumes"
+						]
+					},
+					"ref": {
+						"type": "string",
+						"maxLength": 300
+					},
+					"summary": {
+						"type": "string",
+						"maxLength": 300
+					}
+				},
+				"required": [
+					"id",
+					"kind",
+					"direction",
+					"ref"
+				],
+				"additionalProperties": {}
+			}
+		},
+		"unresolved": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+					},
+					"kind": {
+						"type": "string",
+						"enum": [
+							"env_var",
+							"link",
+							"queue",
+							"store"
+						]
+					},
+					"what": {
+						"type": "string",
+						"maxLength": 200
+					},
+					"evidence": {
+						"minItems": 1,
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"path": {
+									"type": "string",
+									"minLength": 1,
+									"maxLength": 300
+								},
+								"line": {
+									"type": "integer",
+									"exclusiveMinimum": 0,
+									"maximum": 9007199254740991
+								},
+								"line_end": {
+									"type": "integer",
+									"exclusiveMinimum": 0,
+									"maximum": 9007199254740991
+								},
+								"symbol": {
+									"type": "string",
+									"maxLength": 200
+								}
+							},
+							"required": [
+								"path"
+							],
+							"additionalProperties": {}
+						}
+					},
+					"decision": {
+						"type": "string",
+						"enum": [
+							"pending",
+							"added",
+							"skipped"
+						]
+					},
+					"decided_at": {
+						"type": "string",
+						"format": "date-time",
+						"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+					}
+				},
+				"required": [
+					"id",
+					"kind",
+					"what",
+					"evidence",
+					"decision"
+				],
+				"additionalProperties": {}
+			}
+		}
+	},
+	"required": [
+		"schema_version",
+		"name",
+		"type",
+		"repo_dir",
+		"summary",
+		"nav",
+		"scanned",
+		"depends_on",
+		"queues",
+		"stores",
+		"contracts",
+		"unresolved"
+	],
+	"additionalProperties": {}
+}

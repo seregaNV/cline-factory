@@ -1,0 +1,17 @@
+{
+	"schema_version": 1,
+	"generated_at": "2026-12-21T09:00:00+02:00",
+	"source": { "configs_commit": "abc1234", "files": ["docker-compose.yml", "SECRETS_DEV.env"] },
+	"policy": {
+		"allowed_suffixes": ["_HOSTNAME", "_HOST", "_PORT"],
+		"denied_substrings": ["_USER", "_PASS"]
+	},
+	"entries": {
+		"BILLING_SERVICE_HOSTNAME": { "kind": "hostname", "value": "bu-billing-service-server", "origin": "compose-hostname", "compose_service": "billing-server" },
+		"PRICES_HOSTNAME": { "kind": "hostname", "value": "bu-prices", "origin": "compose-hostname" },
+		"KEYDB_HOST": { "kind": "host", "value": "keydb-main", "origin": "secrets-env" },
+		"KEYDB_PORT": { "kind": "port", "value": "6379", "origin": "secrets-env" }
+	},
+	"skipped": { "denied-name": 14, "suffix-not-allowed": 120, "not-plain-host": 1 },
+	"needs_review": [{ "name": "LEGACY_DB_HOST", "reason": "not-plain-host" }]
+}

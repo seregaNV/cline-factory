@@ -1,0 +1,363 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"schema_version": {
+			"type": "number",
+			"const": 1
+		},
+		"service": {
+			"type": "string",
+			"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+		},
+		"scanned_commit": {
+			"type": "string",
+			"pattern": "^[0-9a-f]{7,40}$"
+		},
+		"claims": {
+			"minItems": 1,
+			"type": "array",
+			"items": {
+				"oneOf": [
+					{
+						"type": "object",
+						"properties": {
+							"id": {
+								"type": "string",
+								"pattern": "^[A-Za-z0-9_.-]{1,60}$"
+							},
+							"section": {
+								"type": "string",
+								"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+							},
+							"text": {
+								"type": "string",
+								"minLength": 5,
+								"maxLength": 400
+							},
+							"evidence": {
+								"minItems": 1,
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"path": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 300
+										},
+										"line": {
+											"type": "integer",
+											"exclusiveMinimum": 0,
+											"maximum": 9007199254740991
+										},
+										"line_end": {
+											"type": "integer",
+											"exclusiveMinimum": 0,
+											"maximum": 9007199254740991
+										},
+										"symbol": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"path"
+									],
+									"additionalProperties": {}
+								}
+							},
+							"recipe": {
+								"type": "boolean"
+							},
+							"critical": {
+								"type": "boolean"
+							},
+							"kind": {
+								"type": "string",
+								"const": "deterministic"
+							},
+							"check": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"type": {
+												"type": "string",
+												"const": "file_exists"
+											},
+											"path": {
+												"type": "string",
+												"minLength": 1,
+												"maxLength": 300
+											},
+											"expected": {
+												"default": true,
+												"type": "boolean"
+											}
+										},
+										"required": [
+											"type",
+											"path"
+										],
+										"additionalProperties": {}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"type": {
+												"type": "string",
+												"const": "grep_count"
+											},
+											"path": {
+												"type": "string",
+												"minLength": 1,
+												"maxLength": 300
+											},
+											"pattern": {
+												"type": "string",
+												"minLength": 1,
+												"maxLength": 300
+											},
+											"flags": {
+												"type": "string",
+												"pattern": "^[imsu]*$"
+											},
+											"expected": {
+												"anyOf": [
+													{
+														"type": "integer",
+														"minimum": 0,
+														"maximum": 9007199254740991
+													},
+													{
+														"type": "object",
+														"properties": {
+															"min": {
+																"type": "integer",
+																"minimum": 0,
+																"maximum": 9007199254740991
+															},
+															"max": {
+																"type": "integer",
+																"minimum": 0,
+																"maximum": 9007199254740991
+															}
+														},
+														"additionalProperties": {}
+													}
+												]
+											}
+										},
+										"required": [
+											"type",
+											"path",
+											"pattern",
+											"expected"
+										],
+										"additionalProperties": {}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"type": {
+												"type": "string",
+												"const": "line_contains"
+											},
+											"path": {
+												"type": "string",
+												"minLength": 1,
+												"maxLength": 300
+											},
+											"line": {
+												"type": "integer",
+												"exclusiveMinimum": 0,
+												"maximum": 9007199254740991
+											},
+											"pattern": {
+												"type": "string",
+												"minLength": 1,
+												"maxLength": 300
+											},
+											"flags": {
+												"type": "string",
+												"pattern": "^[imsu]*$"
+											}
+										},
+										"required": [
+											"type",
+											"path",
+											"line",
+											"pattern"
+										],
+										"additionalProperties": {}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"type": {
+												"type": "string",
+												"const": "json_value"
+											},
+											"path": {
+												"type": "string",
+												"minLength": 1,
+												"maxLength": 300
+											},
+											"pointer": {
+												"type": "string",
+												"pattern": "^(\\/[^/]*)*$"
+											},
+											"expect": {
+												"anyOf": [
+													{
+														"type": "object",
+														"properties": {
+															"equals": {
+																"type": [
+																	"string",
+																	"number",
+																	"boolean",
+																	"null"
+																]
+															}
+														},
+														"required": [
+															"equals"
+														],
+														"additionalProperties": {}
+													},
+													{
+														"type": "object",
+														"properties": {
+															"matches": {
+																"type": "string",
+																"minLength": 1,
+																"maxLength": 300
+															}
+														},
+														"required": [
+															"matches"
+														],
+														"additionalProperties": {}
+													},
+													{
+														"type": "object",
+														"properties": {
+															"exists": {
+																"type": "boolean"
+															}
+														},
+														"required": [
+															"exists"
+														],
+														"additionalProperties": {}
+													}
+												]
+											}
+										},
+										"required": [
+											"type",
+											"path",
+											"pointer",
+											"expect"
+										],
+										"additionalProperties": {}
+									}
+								]
+							}
+						},
+						"required": [
+							"id",
+							"section",
+							"text",
+							"evidence",
+							"kind",
+							"check"
+						],
+						"additionalProperties": {}
+					},
+					{
+						"type": "object",
+						"properties": {
+							"id": {
+								"type": "string",
+								"pattern": "^[A-Za-z0-9_.-]{1,60}$"
+							},
+							"section": {
+								"type": "string",
+								"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+							},
+							"text": {
+								"type": "string",
+								"minLength": 5,
+								"maxLength": 400
+							},
+							"evidence": {
+								"minItems": 1,
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"path": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 300
+										},
+										"line": {
+											"type": "integer",
+											"exclusiveMinimum": 0,
+											"maximum": 9007199254740991
+										},
+										"line_end": {
+											"type": "integer",
+											"exclusiveMinimum": 0,
+											"maximum": 9007199254740991
+										},
+										"symbol": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": [
+										"path"
+									],
+									"additionalProperties": {}
+								}
+							},
+							"recipe": {
+								"type": "boolean"
+							},
+							"critical": {
+								"type": "boolean"
+							},
+							"kind": {
+								"type": "string",
+								"const": "semantic"
+							},
+							"rubric": {
+								"type": "string",
+								"maxLength": 300
+							}
+						},
+						"required": [
+							"id",
+							"section",
+							"text",
+							"evidence",
+							"kind"
+						],
+						"additionalProperties": {}
+					}
+				]
+			}
+		}
+	},
+	"required": [
+		"schema_version",
+		"service",
+		"scanned_commit",
+		"claims"
+	],
+	"additionalProperties": {}
+}

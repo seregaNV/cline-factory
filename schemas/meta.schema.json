@@ -1,0 +1,373 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"schema_version": {
+			"type": "number",
+			"const": 1
+		},
+		"service": {
+			"type": "object",
+			"properties": {
+				"name": {
+					"type": "string",
+					"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+				},
+				"type": {
+					"type": "string",
+					"pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+				},
+				"instances": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"maxLength": 40
+					}
+				},
+				"hostname_env": {
+					"type": "string",
+					"pattern": "^[A-Z][A-Z0-9_]*$"
+				}
+			},
+			"required": [
+				"name",
+				"type"
+			],
+			"additionalProperties": {}
+		},
+		"scan": {
+			"type": "object",
+			"properties": {
+				"base_branch": {
+					"default": "prod",
+					"type": "string"
+				},
+				"scanned_commit": {
+					"type": "string",
+					"pattern": "^[0-9a-f]{7,40}$"
+				},
+				"scanned_at": {
+					"type": "string",
+					"format": "date-time",
+					"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+				},
+				"mode": {
+					"type": "string",
+					"const": "full"
+				},
+				"prompt_version": {
+					"type": "string",
+					"maxLength": 60
+				},
+				"plugin_version": {
+					"type": "string",
+					"maxLength": 40
+				},
+				"model": {
+					"type": "object",
+					"properties": {
+						"provider_id": {
+							"type": "string"
+						},
+						"model_id": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"provider_id",
+						"model_id"
+					],
+					"additionalProperties": {}
+				},
+				"run_id": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"scanned_commit",
+				"scanned_at",
+				"mode",
+				"prompt_version",
+				"plugin_version",
+				"model",
+				"run_id"
+			],
+			"additionalProperties": {}
+		},
+		"steps": {
+			"type": "object",
+			"propertyNames": {
+				"type": "string",
+				"pattern": "^[a-z][a-z0-9]*(\\.[A-Za-z0-9_-]+)*$"
+			},
+			"additionalProperties": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "string",
+						"enum": [
+							"pending",
+							"running",
+							"done",
+							"failed",
+							"skipped"
+						]
+					},
+					"started_at": {
+						"type": "string",
+						"format": "date-time",
+						"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+					},
+					"finished_at": {
+						"type": "string",
+						"format": "date-time",
+						"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+					},
+					"run_id": {
+						"type": "string"
+					},
+					"output_files": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 300
+						}
+					}
+				},
+				"required": [
+					"status"
+				],
+				"additionalProperties": {}
+			}
+		},
+		"sections": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+					},
+					"title": {
+						"type": "string",
+						"maxLength": 200
+					},
+					"file": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 300
+					},
+					"anchor": {
+						"type": "string",
+						"maxLength": 100
+					},
+					"depends_on": {
+						"minItems": 1,
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 300
+						}
+					},
+					"depends_digest": {
+						"type": "string",
+						"pattern": "^[0-9a-f]{64}$"
+					},
+					"verified_at_commit": {
+						"type": "string",
+						"pattern": "^[0-9a-f]{7,40}$"
+					},
+					"status": {
+						"default": "fresh",
+						"type": "string",
+						"enum": [
+							"fresh",
+							"stale",
+							"unknown"
+						]
+					},
+					"stale_files": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 300
+						}
+					}
+				},
+				"required": [
+					"id",
+					"title",
+					"file",
+					"depends_on"
+				],
+				"additionalProperties": {}
+			}
+		},
+		"artifacts": {
+			"type": "object",
+			"properties": {
+				"nav": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 300
+				},
+				"project_map": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 300
+				},
+				"claims": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 300
+				},
+				"ua_dir": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 300
+				}
+			},
+			"required": [
+				"nav",
+				"project_map",
+				"claims"
+			],
+			"additionalProperties": {}
+		},
+		"verification": {
+			"type": "object",
+			"properties": {
+				"at": {
+					"type": "string",
+					"format": "date-time",
+					"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+				},
+				"run_id": {
+					"type": "string"
+				},
+				"deterministic": {
+					"type": "object",
+					"properties": {
+						"total": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"passed": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"failed": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": [
+						"total",
+						"passed",
+						"failed"
+					],
+					"additionalProperties": {}
+				},
+				"semantic": {
+					"type": "object",
+					"properties": {
+						"sampled": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"confirmed": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"corrected": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": [
+						"sampled",
+						"confirmed",
+						"corrected"
+					],
+					"additionalProperties": {}
+				}
+			},
+			"required": [
+				"at",
+				"run_id",
+				"deterministic",
+				"semantic"
+			],
+			"additionalProperties": {}
+		},
+		"open_questions": {
+			"type": "integer",
+			"minimum": 0,
+			"maximum": 9007199254740991
+		},
+		"history": {
+			"maxItems": 50,
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"at": {
+						"type": "string",
+						"format": "date-time",
+						"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+					},
+					"kind": {
+						"type": "string",
+						"enum": [
+							"scan",
+							"refresh",
+							"verify"
+						]
+					},
+					"commit": {
+						"type": "string",
+						"pattern": "^[0-9a-f]{7,40}$"
+					},
+					"run_id": {
+						"type": "string"
+					},
+					"sections": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+						}
+					}
+				},
+				"required": [
+					"at",
+					"kind",
+					"commit",
+					"run_id"
+				],
+				"additionalProperties": {}
+			}
+		}
+	},
+	"required": [
+		"schema_version",
+		"service",
+		"scan",
+		"steps",
+		"sections",
+		"artifacts",
+		"open_questions",
+		"history"
+	],
+	"additionalProperties": {}
+}

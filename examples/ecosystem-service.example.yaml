@@ -1,0 +1,54 @@
+# Illustrative example: queue names and links are placeholders, not real facts.
+schema_version: 1
+name: billing
+type: node-multideploy
+repo_dir: bu-billing-service
+summary: Invoices and payments for classifieds; REST server, cron jobs and queue workers in one codebase.
+hostname_env:
+  name: BILLING_SERVICE_HOSTNAME
+  value: bu-billing-service-server
+instances:
+  - { kind: server, entry: "node index.js server" }
+  - { kind: cron, entry: "node index.js cron" }
+  - { kind: worker, entry: "node index.js worker" }
+nav:
+  path: ai_docs/NAV.md
+  anchor: overview
+scanned:
+  commit: 3f9c2ab41d7e
+  at: "2026-12-21T10:15:00+02:00"
+  prompt_version: 0.1.0+a1b2c3d4
+depends_on:
+  - target: prices
+    via: rest
+    env_var: PRICES_HOSTNAME
+    hostname: bu-prices
+    resolution: confirmed
+    evidence:
+      - { path: app/clients/prices.js, line: 14 }
+queues:
+  - name: example.invoice.created
+    role: publisher
+    resolution: confirmed
+    evidence:
+      - { path: app/constants/queues.js, line: 3 }
+stores:
+  - kind: keydb
+    env_var: KEYDB_HOST
+    logical_name: billing-cache
+    access: readwrite
+    resolution: assumed
+    evidence:
+      - { path: app/cache/client.js, line: 7 }
+contracts:
+  - id: rest-api
+    kind: rest
+    direction: provides
+    ref: "ai_docs/PROJECT_MAP.md#rest-api"
+unresolved:
+  - id: u-001
+    kind: env_var
+    what: Hostname variable used by app/clients/notify.js could not be matched to a service.
+    evidence:
+      - { path: app/clients/notify.js, line: 9 }
+    decision: pending

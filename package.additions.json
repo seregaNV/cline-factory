@@ -1,0 +1,14 @@
+{
+	"_comment": "Merge into the plugin's package.json (scripts and devDependencies only).",
+	"scripts": {
+		"contracts:check": "tsc -p tsconfig.contracts.json",
+		"contracts:validate": "tsx scripts/validate-examples.ts",
+		"contracts:test": "node --import tsx --test tests/*.test.ts",
+		"contracts:schemas": "tsx scripts/gen-json-schema.ts"
+	},
+	"devDependencies": {
+		"@types/node": "^22",
+		"tsx": "^4",
+		"typescript": "^5"
+	}
+}

@@ -1,0 +1,254 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"schema_version": {
+			"type": "number",
+			"const": 1
+		},
+		"task_id": {
+			"type": "string",
+			"pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+		},
+		"service": {
+			"type": "string",
+			"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+		},
+		"status": {
+			"type": "string",
+			"enum": [
+				"running",
+				"done",
+				"failed",
+				"cancelled"
+			]
+		},
+		"created_at": {
+			"type": "string",
+			"format": "date-time",
+			"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+		},
+		"finished_at": {
+			"type": "string",
+			"format": "date-time",
+			"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+		},
+		"base": {
+			"type": "object",
+			"properties": {
+				"branch": {
+					"default": "prod",
+					"type": "string"
+				},
+				"commit": {
+					"type": "string",
+					"pattern": "^[0-9a-f]{7,40}$"
+				}
+			},
+			"required": [
+				"commit"
+			],
+			"additionalProperties": {}
+		},
+		"work": {
+			"type": "object",
+			"properties": {
+				"branch": {
+					"type": "string",
+					"maxLength": 120
+				},
+				"head_commit": {
+					"type": "string",
+					"pattern": "^[0-9a-f]{7,40}$"
+				},
+				"worktree": {
+					"type": "string",
+					"maxLength": 300
+				}
+			},
+			"additionalProperties": {}
+		},
+		"prompt": {
+			"type": "object",
+			"properties": {
+				"file": {
+					"type": "string",
+					"const": "prompt.md"
+				},
+				"sha256": {
+					"type": "string",
+					"pattern": "^[0-9a-f]{64}$"
+				},
+				"prompt_version": {
+					"type": "string",
+					"maxLength": 60
+				},
+				"plugin_version": {
+					"type": "string",
+					"maxLength": 40
+				}
+			},
+			"required": [
+				"file",
+				"sha256",
+				"prompt_version",
+				"plugin_version"
+			],
+			"additionalProperties": {}
+		},
+		"summary": {
+			"type": "string",
+			"maxLength": 600
+		},
+		"files": {
+			"type": "object",
+			"properties": {
+				"summary": {
+					"type": "string",
+					"const": "summary.md"
+				},
+				"details": {
+					"type": "string",
+					"const": "details.md"
+				}
+			},
+			"required": [
+				"summary",
+				"details"
+			],
+			"additionalProperties": {}
+		},
+		"changed_files": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"minLength": 1,
+				"maxLength": 300
+			}
+		},
+		"pending_map_changes": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"section": {
+						"type": "string",
+						"pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+					},
+					"kind": {
+						"type": "string",
+						"enum": [
+							"structural",
+							"possible",
+							"none"
+						]
+					},
+					"files": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 300
+						}
+					},
+					"note": {
+						"type": "string",
+						"maxLength": 300
+					}
+				},
+				"required": [
+					"section",
+					"kind",
+					"files"
+				],
+				"additionalProperties": {}
+			}
+		},
+		"map": {
+			"type": "object",
+			"properties": {
+				"refresh_required": {
+					"type": "boolean"
+				},
+				"refreshed_at_commit": {
+					"type": "string",
+					"pattern": "^[0-9a-f]{7,40}$"
+				}
+			},
+			"required": [
+				"refresh_required"
+			],
+			"additionalProperties": {}
+		},
+		"run_ids": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			}
+		},
+		"usage": {
+			"type": "object",
+			"properties": {
+				"input_tokens": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"output_tokens": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"reasoning_tokens": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"cache_read_tokens": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"cache_write_tokens": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"total_cost": {
+					"type": "number",
+					"minimum": 0
+				}
+			},
+			"required": [
+				"input_tokens",
+				"output_tokens"
+			],
+			"additionalProperties": {}
+		},
+		"links": {
+			"type": "object",
+			"properties": {
+				"jira": {
+					"type": "string",
+					"pattern": "^[A-Z][A-Z0-9]+-\\d+$"
+				}
+			},
+			"additionalProperties": {}
+		}
+	},
+	"required": [
+		"schema_version",
+		"task_id",
+		"service",
+		"status",
+		"created_at",
+		"base",
+		"prompt",
+		"summary",
+		"files",
+		"pending_map_changes",
+		"map",
+		"run_ids"
+	],
+	"additionalProperties": {}
+}

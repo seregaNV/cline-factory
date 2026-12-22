@@ -1,0 +1,60 @@
+{
+	"schema_version": 1,
+	"service": {
+		"name": "billing",
+		"type": "node-multideploy",
+		"instances": ["server", "cron", "worker"],
+		"hostname_env": "BILLING_SERVICE_HOSTNAME"
+	},
+	"scan": {
+		"base_branch": "prod",
+		"scanned_commit": "3f9c2ab41d7e",
+		"scanned_at": "2026-12-21T10:15:00+02:00",
+		"mode": "full",
+		"prompt_version": "0.1.0+a1b2c3d4",
+		"plugin_version": "0.1.0",
+		"model": { "provider_id": "litellm", "model_id": "ria_llm_latest" },
+		"run_id": "run_scan_billing_001"
+	},
+	"steps": {
+		"preflight": { "status": "done", "run_id": "run_scan_billing_001" },
+		"scan.A": { "status": "done", "output_files": ["ai_docs/scan/notes-A.md"] },
+		"scan.B": { "status": "done", "output_files": ["ai_docs/scan/notes-B.md"] },
+		"link": { "status": "done" },
+		"verify.det": { "status": "done" },
+		"verify.sem": { "status": "pending" }
+	},
+	"sections": [
+		{
+			"id": "server-routes",
+			"title": "Server: routes and middleware",
+			"file": "ai_docs/PROJECT_MAP.md",
+			"anchor": "server",
+			"depends_on": ["app/routes/**", "app/middleware/**", "package.json"],
+			"depends_digest": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+			"verified_at_commit": "3f9c2ab41d7e",
+			"status": "fresh"
+		}
+	],
+	"artifacts": {
+		"nav": "ai_docs/NAV.md",
+		"project_map": "ai_docs/PROJECT_MAP.md",
+		"claims": "ai_docs/scan/claims.json",
+		"ua_dir": "ai_docs/ua"
+	},
+	"verification": {
+		"at": "2026-12-21T10:40:00+02:00",
+		"run_id": "run_verify_billing_001",
+		"deterministic": { "total": 42, "passed": 41, "failed": 1 },
+		"semantic": { "sampled": 8, "confirmed": 7, "corrected": 1 }
+	},
+	"open_questions": 3,
+	"history": [
+		{
+			"at": "2026-12-21T10:15:00+02:00",
+			"kind": "scan",
+			"commit": "3f9c2ab41d7e",
+			"run_id": "run_scan_billing_001"
+		}
+	]
+}

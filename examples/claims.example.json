@@ -1,0 +1,47 @@
+{
+	"schema_version": 1,
+	"service": "billing",
+	"scanned_commit": "3f9c2ab41d7e",
+	"claims": [
+		{
+			"id": "plat-001",
+			"section": "platform",
+			"kind": "deterministic",
+			"text": "The service declares Node engine 24.x in package.json.",
+			"evidence": [{ "path": "package.json", "line": 8 }],
+			"check": { "type": "json_value", "path": "package.json", "pointer": "/engines/node", "expect": { "matches": "^24\\." } }
+		},
+		{
+			"id": "plat-002",
+			"section": "platform",
+			"kind": "deterministic",
+			"text": "There are exactly 3 entrypoint files under app/entry.",
+			"evidence": [{ "path": "app/entry" }],
+			"check": { "type": "grep_count", "path": "app/entry/*.js", "pattern": "^const .* = require\\(", "flags": "m", "expected": { "min": 1 } }
+		},
+		{
+			"id": "srv-001",
+			"section": "server",
+			"kind": "deterministic",
+			"text": "Routes are registered in app/routes/index.js.",
+			"evidence": [{ "path": "app/routes/index.js", "line": 12 }],
+			"check": { "type": "file_exists", "path": "app/routes/index.js" }
+		},
+		{
+			"id": "srv-002",
+			"section": "server",
+			"kind": "semantic",
+			"text": "Controllers call services, services call repositories; controllers never touch the database.",
+			"evidence": [{ "path": "app/controllers/invoice.js" }, { "path": "app/services/invoice.js" }],
+			"rubric": "Confirm no controller imports a repository or DB client directly."
+		},
+		{
+			"id": "rec-endpoint",
+			"section": "recipes",
+			"kind": "semantic",
+			"recipe": true,
+			"text": "To add an endpoint: add a route, a controller method, a service method, then a repository method.",
+			"evidence": [{ "path": "app/routes/index.js" }]
+		}
+	]
+}
